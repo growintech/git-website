@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grow in Tech — Peer-to-peer coding education for high schoolers</title>
+<meta name="description" content="Grow in Tech runs Net@ — a free 3-year peer-to-peer coding program taught by paid university students. 80+ students, 13 instructors, 2 Italian cities.">
+<meta name="theme-color" content="#0a0c10">
+<link rel="icon" href="./assets/logo.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+          mono: ['"DM Mono"', 'ui-monospace', 'monospace'],
+        },
+        colors: {
+          bg:       '#0a0c10',
+          surface:  '#13161d',
+          surface2: '#1b1f28',
+          line:     'rgba(255,255,255,0.07)',
+          line2:    'rgba(255,255,255,0.13)',
+          ink:      '#e8eaf0',
+          muted:    '#7a8099',
+          dim:      '#4a5070',
+          cyan0:    '#00E1FF',
+          blue0:    '#0061FF',
+        },
+        boxShadow: {
+          soft: '0 1px 0 0 rgba(255,255,255,0.04) inset, 0 20px 40px -20px rgba(0,0,0,0.6)',
+          glow: '0 0 60px -10px rgba(0,225,255,0.35)',
+        },
+        backgroundImage: {
+          grad: 'linear-gradient(135deg, #00E1FF, #0061FF)',
+        },
+      }
+    }
+  }
+</script>
+
+<style>
+  html, body { background: #0a0c10; color: #e8eaf0; font-family: 'DM Sans', system-ui, sans-serif; }
+  body { -webkit-font-smoothing: antialiased; }
+
+  .grad-text {
+    background: linear-gradient(135deg, #00E1FF, #0061FF);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .grad-border {
+    position: relative;
+  }
+  .grad-border::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+    background: linear-gradient(135deg, rgba(0,225,255,0.6), rgba(0,97,255,0.4));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Aurora glow behind hero — subtle, one-time paint */
+  .aurora {
+    position: absolute; inset: -20% -10% auto -10%; height: 620px; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(600px 300px at 20% 30%, rgba(0,225,255,0.18), transparent 60%),
+      radial-gradient(700px 340px at 80% 10%, rgba(0,97,255,0.22), transparent 65%);
+    filter: blur(2px);
+  }
+
+  /* Section heading: small label with gradient cap + thin rule */
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: 'DM Mono', ui-monospace, monospace;
+    font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: #7a8099;
+  }
+  .eyebrow::before {
+    content: ""; width: 22px; height: 1px;
+    background: linear-gradient(90deg, #00E1FF, #0061FF);
+  }
+
+  /* Link-style nav */
+  .nav-link { color: #7a8099; transition: color .2s ease; }
+  .nav-link:hover, .nav-link:focus-visible { color: #e8eaf0; }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 10px; font-weight: 500; font-size: 14px; transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease, color .2s ease; cursor: pointer; }
+  .btn-primary { background: linear-gradient(135deg, #00E1FF, #0061FF); color: #0a0c10; }
+  .btn-primary:hover { box-shadow: 0 0 40px -10px rgba(0,225,255,0.55); }
+  .btn-ghost { color: #e8eaf0; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.02); }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.04); }
+
+  /* Focus visibility (keyboard users) */
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid #00E1FF; outline-offset: 3px; border-radius: 6px;
+  }
+
+  /* Card */
+  .card {
+    background: #13161d; border: 1px solid rgba(255,255,255,0.07); border-radius: 14px;
+    transition: border-color .2s ease, transform .2s ease, background .2s ease;
+  }
+  .card:hover { border-color: rgba(255,255,255,0.14); background: #161a23; }
+
+  /* Marquee of partner-like labels (static, not animated) */
+  .tag { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #7a8099; }
+
+  /* Decorative grid for hero */
+  .hero-grid {
+    background-image:
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
+  }
+
+  /* Year card — accent line */
+  .year-card { position: relative; overflow: hidden; }
+  .year-card::after {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+    background: linear-gradient(180deg, #00E1FF, #0061FF);
+    opacity: .7;
+  }
+
+  /* Subtle animated accent — disabled with reduced-motion */
+  @media (prefers-reduced-motion: no-preference) {
+    .pulse-dot {
+      animation: pulse 2.6s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: .6; transform: scale(1); }
+      50%      { opacity: 1;  transform: scale(1.2); }
+    }
+  }
+
+  /* Fine details */
+  ::selection { background: rgba(0,225,255,0.25); color: #e8eaf0; }
+  hr.hair { border: 0; height: 1px; background: rgba(255,255,255,0.07); }
+</style>
+</head>
+
+<body class="min-h-screen">
+
+<!-- Skip link for keyboard users -->
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-3 focus:py-2 focus:bg-bg focus:text-ink focus:border focus:border-line2 focus:rounded-md">Skip to content</a>
+
+<!-- Topbar -->
+<header class="sticky top-0 z-40 backdrop-blur-md bg-[rgba(10,12,16,0.72)] border-b border-line">
+  <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-3" aria-label="Grow in Tech — home">
+      <img src="./assets/logo.png" alt="" class="h-7 w-auto" aria-hidden="true">
+      <span class="sr-only">Grow in Tech</span>
+    </a>
+    <nav aria-label="Primary" class="hidden md:flex items-center gap-8 text-sm">
+      <a href="#program" class="nav-link">The Program</a>
+      <a href="#values" class="nav-link">Values</a>
+      <a href="#impact" class="nav-link">Impact</a>
+      <a href="#involved" class="nav-link">Get involved</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="#contact" class="btn btn-ghost hidden sm:inline-flex">Contact</a>
+      <a href="#involved" class="btn btn-primary">
+        Partner with us
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- Hero -->
+<section id="top" class="relative overflow-hidden">
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="absolute inset-0 hero-grid opacity-60" aria-hidden="true"></div>
+
+  <div class="relative max-w-6xl mx-auto px-6 pt-20 pb-24 md:pt-28 md:pb-32">
+    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-line2 bg-white/[0.02] text-xs tracking-wide text-muted mb-8">
+      <span class="relative flex h-2 w-2">
+        <span class="pulse-dot absolute inline-flex h-full w-full rounded-full" style="background:#00E1FF;"></span>
+      </span>
+      <span class="font-mono">Registered non-profit · Turin & Chieri, Italy</span>
+    </div>
+
+    <h1 class="font-semibold tracking-tight text-4xl md:text-6xl lg:text-7xl leading-[1.02] max-w-4xl">
+      Growing the next generation of
+      <span class="grad-text">digitally literate</span>
+      young people.
+    </h1>
+
+    <p class="mt-6 text-lg md:text-xl text-muted max-w-2xl leading-relaxed">
+      Grow in Tech is a youth-led non-profit running <span class="text-ink font-medium">Net@</span> — a free
+      3-year peer-to-peer coding program taught by paid university students. We believe in code, character,
+      and the quiet power of a good mentor.
+    </p>
+
+    <div class="mt-10 flex flex-wrap items-center gap-3">
+      <a href="#program" class="btn btn-primary">
+        Explore the program
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+      <a href="#involved" class="btn btn-ghost">Get involved</a>
+    </div>
+
+    <!-- Impact stats -->
+    <div id="impact" class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-px bg-line rounded-xl overflow-hidden border border-line">
+      <div class="p-6 bg-bg">
+        <div class="font-mono text-xs text-muted tracking-widest uppercase">Students</div>
+        <div class="mt-2 text-3xl md:text-4xl font-semibold grad-text">80+</div>
+        <div class="mt-1 text-sm text-muted">learning with confidence</div>
+      </div>
+      <div class="p-6 bg-bg">
+        <div class="font-mono text-xs text-muted tracking-widest uppercase">Instructors</div>
+        <div class="mt-2 text-3xl md:text-4xl font-semibold grad-text">13</div>
+        <div class="mt-1 text-sm text-muted">university students, €50/hr</div>
+      </div>
+      <div class="p-6 bg-bg">
+        <div class="font-mono text-xs text-muted tracking-widest uppercase">Cities</div>
+        <div class="mt-2 text-3xl md:text-4xl font-semibold grad-text">2</div>
+        <div class="mt-1 text-sm text-muted">Turin & Chieri, expanding</div>
+      </div>
+      <div class="p-6 bg-bg">
+        <div class="font-mono text-xs text-muted tracking-widest uppercase">Years</div>
+        <div class="mt-2 text-3xl md:text-4xl font-semibold grad-text">3</div>
+        <div class="mt-1 text-sm text-muted">progressive curriculum</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- What we do -->
+<section class="max-w-6xl mx-auto px-6 py-20 md:py-28">
+  <span class="eyebrow">Our model</span>
+  <h2 class="mt-4 text-3xl md:text-4xl font-semibold tracking-tight max-w-3xl">
+    A virtuous cycle. Today's students become tomorrow's instructors.
+  </h2>
+  <p class="mt-4 text-muted max-w-2xl">
+    Small age gap. High trust. No lectures. We pair university students with high schoolers and give them
+    the room — and the fair pay — to actually teach.
+  </p>
+
+  <div class="mt-12 grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+    <!-- Feature: Peer-to-peer -->
+    <div class="card p-6">
+      <div class="w-10 h-10 rounded-lg bg-white/[0.03] border border-line2 flex items-center justify-center mb-5">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00E1FF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="11" r="2.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M14 19c0-2 2-3.5 4-3.5s3.5 1 3.5 3"/></svg>
+      </div>
+      <h3 class="font-semibold">Peer-to-peer</h3>
+      <p class="mt-2 text-sm text-muted leading-relaxed">University students teach high schoolers. Trust and identification come standard.</p>
+    </div>
+
+    <!-- Feature: 50/50 -->
+    <div class="card p-6">
+      <div class="w-10 h-10 rounded-lg bg-white/[0.03] border border-line2 flex items-center justify-center mb-5">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00E1FF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M5 8h14"/><path d="M5 16h14"/></svg>
+      </div>
+      <h3 class="font-semibold">50% code, 50% soft skills</h3>
+      <p class="mt-2 text-sm text-muted leading-relaxed">Programming and communication, planning, leadership. We develop the whole person.</p>
+    </div>
+
+    <!-- Feature: Free -->
+    <div class="card p-6">
+      <div class="w-10 h-10 rounded-lg bg-white/[0.03] border border-line2 flex items-center justify-center mb-5">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00E1FF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/><path d="m18 15 3 3-3 3"/></svg>
+      </div>
+      <h3 class="font-semibold">Free for students</h3>
+      <p class="mt-2 text-sm text-muted leading-relaxed">No fee, no filter. Digital skills for everyone — not just the privileged.</p>
+    </div>
+
+    <!-- Feature: Fair pay -->
+    <div class="card p-6">
+      <div class="w-10 h-10 rounded-lg bg-white/[0.03] border border-line2 flex items-center justify-center mb-5">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00E1FF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      </div>
+      <h3 class="font-semibold">€50/hour for instructors</h3>
+      <p class="mt-2 text-sm text-muted leading-relaxed">A values statement, not a market rate. So they teach and study, nothing else.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="hair max-w-6xl mx-auto">
+
+<!-- Program — 3-year journey -->
+<section id="program" class="max-w-6xl mx-auto px-6 py-20 md:py-28">
+  <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+    <div>
+      <span class="eyebrow">The Net@ program</span>
+      <h2 class="mt-4 text-3xl md:text-4xl font-semibold tracking-tight max-w-2xl">
+        Three years. Sixty hours a year. One careful progression.
+      </h2>
+    </div>
+    <div class="font-mono text-xs text-muted tracking-widest uppercase md:text-right">
+      20 lessons × 3 hrs · in English · small classes
+    </div>
+  </div>
+
+  <div class="mt-12 grid md:grid-cols-3 gap-4">
+    <!-- Year 1 -->
+    <article class="card year-card p-6 pl-7">
+      <div class="flex items-center justify-between">
+        <span class="font-mono text-xs text-muted tracking-widest uppercase">Year 01</span>
+        <span class="text-xs text-dim">Foundations</span>
+      </div>
+      <h3 class="mt-4 text-xl font-semibold">HTML + CSS</h3>
+      <p class="mt-2 text-sm text-muted leading-relaxed">Build beautiful, functional websites. Gain the confidence to ship real things on the open web.</p>
+      <dl class="mt-5 space-y-2 text-sm">
+        <div class="flex gap-3"><dt class="text-dim w-20 shrink-0 font-mono text-xs pt-1">Tech</dt><dd class="text-muted">Structure, styling, responsive layouts</dd></div>
+        <div class="flex gap-3"><dt class="text-dim w-20 shrink-0 font-mono text-xs pt-1">Soft</dt><dd class="text-muted">Teamwork, presentation, time management</dd></div>
+      </dl>
+    </article>
+
+    <!-- Year 2 -->
+    <article class="card year-card p-6 pl-7">
+      <div class="flex items-center justify-between">
+        <span class="font-mono text-xs text-muted tracking-widest uppercase">Year 02</span>
+        <span class="text-xs text-dim">Interactivity</span>
+      </div>
+      <h3 class="mt-4 text-xl font-semibold">JavaScript</h3>
+      <p class="mt-2 text-sm text-muted leading-relaxed">Bring sites to life. Logic, events, DOM — and the problem-solving instinct that comes with them.</p>
+      <dl class="mt-5 space-y-2 text-sm">
+        <div class="flex gap-3"><dt class="text-dim w-20 shrink-0 font-mono text-xs pt-1">Tech</dt><dd class="text-muted">Fundamentals, DOM, events, interactive apps</dd></div>
+        <div class="flex gap-3"><dt class="text-dim w-20 shrink-0 font-mono text-xs pt-1">Soft</dt><dd class="text-muted">Collaboration, public speaking, planning</dd></div>
+      </dl>
+    </article>
+
+    <!-- Year 3 -->
+    <article class="card year-card p-6 pl-7">
+      <div class="flex items-center justify-between">
+        <span class="font-mono text-xs text-muted tracking-widest uppercase">Year 03</span>
+        <span class="text-xs text-dim">Range</span>
+      </div>
+      <h3 class="mt-4 text-xl font-semibold">Python</h3>
+      <p class="mt-2 text-sm text-muted leading-relaxed">Back-end, data, automation. See how one language solves very different problems across domains.</p>
+      <dl class="mt-5 space-y-2 text-sm">
+        <div class="flex gap-3"><dt class="text-dim w-20 shrink-0 font-mono text-xs pt-1">Tech</dt><dd class="text-muted">Fundamentals, back-end basics, data, scripting</dd></div>
+        <div class="flex gap-3"><dt class="text-dim w-20 shrink-0 font-mono text-xs pt-1">Soft</dt><dd class="text-muted">Leadership, mentoring, responsible AI</dd></div>
+      </dl>
+    </article>
+  </div>
+
+  <!-- Schools strip -->
+  <div class="mt-10 flex flex-col sm:flex-row gap-3">
+    <div class="flex-1 card p-5 flex items-center justify-between">
+      <div>
+        <div class="tag uppercase">Turin · Wednesday</div>
+        <div class="mt-1 font-medium">ITC Sommeiller</div>
+      </div>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7a8099" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+    </div>
+    <div class="flex-1 card p-5 flex items-center justify-between">
+      <div>
+        <div class="tag uppercase">Chieri (TO) · Friday</div>
+        <div class="mt-1 font-medium">Liceo Augusto Monti</div>
+      </div>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7a8099" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+    </div>
+  </div>
+</section>
+
+<hr class="hair max-w-6xl mx-auto">
+
+<!-- Values -->
+<section id="values" class="max-w-6xl mx-auto px-6 py-20 md:py-28">
+  <span class="eyebrow">Our values</span>
+  <h2 class="mt-4 text-3xl md:text-4xl font-semibold tracking-tight max-w-3xl">
+    Commitments, not aspirations.
+  </h2>
+  <p class="mt-4 text-muted max-w-2xl">
+    We test every decision — curriculum, hiring, partnerships — against these.
+  </p>
+
+  <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="card p-6">
+      <h3 class="font-medium">Peer-to-peer learning</h3>
+      <p class="mt-2 text-sm text-muted leading-relaxed">Small age gap, high trust. The impossible feels possible.</p>
+    </div>
+    <div class="card p-6">
+      <h3 class="font-medium">Learn by doing</h3>
+      <p class="mt-2 text-sm text-muted leading-relaxed">Build, fail, iterate. Practice is where growth lives.</p>
+    </div>
+    <div class="card p-6">
+      <h3 class="font-medium">Continuous feedback</h3>
+      <p class="mt-2 text-sm text-muted leading-relaxed">Honest, multi-directional. No feedback is one-way.</p>
+    </div>
+    <div class="card p-6">
+      <h3 class="font-medium">Non-hierarchical</h3>
+      <p class="mt-2 text-sm text-muted leading-relaxed">No top-down mandates. Every voice counts in the room.</p>
+    </div>
+    <div class="card p-6">
+      <h3 class="font-medium">Fair compensation</h3>
+      <p class="mt-2 text-sm text-muted leading-relaxed">Instructors earn €50/hr so they can teach and study — that's it.</p>
+    </div>
+    <div class="card p-6">
+      <h3 class="font-medium">Accessibility & equity</h3>
+      <p class="mt-2 text-sm text-muted leading-relaxed">Net@ is free. Skills for everyone, not just the privileged.</p>
+    </div>
+    <div class="card p-6">
+      <h3 class="font-medium">Whole person</h3>
+      <p class="mt-2 text-sm text-muted leading-relaxed">Code <em class="text-ink not-italic">and</em> communicate. Lead <em class="text-ink not-italic">and</em> collaborate.</p>
+    </div>
+    <div class="card p-6">
+      <h3 class="font-medium">Optimism</h3>
+      <p class="mt-2 text-sm text-muted leading-relaxed">The future isn't something to fear — it's what we're building.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="hair max-w-6xl mx-auto">
+
+<!-- Get involved -->
+<section id="involved" class="max-w-6xl mx-auto px-6 py-20 md:py-28">
+  <div class="grid lg:grid-cols-[1fr_auto] gap-10 items-end">
+    <div>
+      <span class="eyebrow">Get involved</span>
+      <h2 class="mt-4 text-3xl md:text-4xl font-semibold tracking-tight max-w-2xl">
+        Built with partners who believe in young people.
+      </h2>
+      <p class="mt-4 text-muted max-w-2xl">
+        We're a registered non-profit with three years of measurable impact — and we're expanding across Italy.
+        Here's how to help.
+      </p>
+    </div>
+  </div>
+
+  <div class="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <a href="#contact" class="card p-6 block group">
+      <div class="font-mono text-xs text-muted tracking-widest uppercase">Schools</div>
+      <h3 class="mt-3 text-lg font-semibold">Host Net@ in your school</h3>
+      <p class="mt-2 text-sm text-muted leading-relaxed">We bring the curriculum, the instructors, and the funding conversation.</p>
+      <div class="mt-5 text-sm text-ink inline-flex items-center gap-2 group-hover:text-cyan0 transition-colors">
+        Talk to us
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </div>
+    </a>
+    <a href="#contact" class="card p-6 block group">
+      <div class="font-mono text-xs text-muted tracking-widest uppercase">Universities</div>
+      <h3 class="mt-3 text-lg font-semibold">Send your students to teach</h3>
+      <p class="mt-2 text-sm text-muted leading-relaxed">Your students gain real teaching experience. Our classrooms gain mentors.</p>
+      <div class="mt-5 text-sm text-ink inline-flex items-center gap-2 group-hover:text-cyan0 transition-colors">
+        Partner up
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </div>
+    </a>
+    <a href="#contact" class="card p-6 block group">
+      <div class="font-mono text-xs text-muted tracking-widest uppercase">Sponsors</div>
+      <h3 class="mt-3 text-lg font-semibold">Fund a classroom</h3>
+      <p class="mt-2 text-sm text-muted leading-relaxed">Transparent budgets, measurable impact, authentic community visibility.</p>
+      <div class="mt-5 text-sm text-ink inline-flex items-center gap-2 group-hover:text-cyan0 transition-colors">
+        Sponsor
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </div>
+    </a>
+    <a href="#contact" class="card p-6 block group">
+      <div class="font-mono text-xs text-muted tracking-widest uppercase">Professionals</div>
+      <h3 class="mt-3 text-lg font-semibold">Mentor or guest-teach</h3>
+      <p class="mt-2 text-sm text-muted leading-relaxed">Share a craft, a career story, or one lesson. Time is the contribution.</p>
+      <div class="mt-5 text-sm text-ink inline-flex items-center gap-2 group-hover:text-cyan0 transition-colors">
+        Volunteer
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </div>
+    </a>
+    <a href="#contact" class="card p-6 block group">
+      <div class="font-mono text-xs text-muted tracking-widest uppercase">Donors</div>
+      <h3 class="mt-3 text-lg font-semibold">Support directly</h3>
+      <p class="mt-2 text-sm text-muted leading-relaxed">Every donation funds instructor pay and materials. Receipts and reporting included.</p>
+      <div class="mt-5 text-sm text-ink inline-flex items-center gap-2 group-hover:text-cyan0 transition-colors">
+        Donate
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </div>
+    </a>
+    <div class="card grad-border p-6 relative">
+      <div class="font-mono text-xs text-muted tracking-widest uppercase">Shared values</div>
+      <p class="mt-3 text-sm leading-relaxed">
+        We look for partners who believe in young people, value education, and want authentic community impact —
+        not logo placement.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Contact / CTA -->
+<section id="contact" class="max-w-6xl mx-auto px-6 py-20 md:py-28">
+  <div class="relative overflow-hidden rounded-2xl border border-line bg-surface p-8 md:p-14">
+    <div class="absolute -top-24 -right-24 h-80 w-80 rounded-full opacity-30" style="background: radial-gradient(closest-side, rgba(0,225,255,0.55), transparent 70%);" aria-hidden="true"></div>
+    <div class="absolute -bottom-32 -left-16 h-80 w-80 rounded-full opacity-25" style="background: radial-gradient(closest-side, rgba(0,97,255,0.55), transparent 70%);" aria-hidden="true"></div>
+
+    <div class="relative grid lg:grid-cols-2 gap-10">
+      <div>
+        <span class="eyebrow">Contact</span>
+        <h2 class="mt-4 text-3xl md:text-4xl font-semibold tracking-tight">Let's grow something together.</h2>
+        <p class="mt-4 text-muted max-w-md">Partnerships, sponsorships, mentorship, questions. Pick the right door.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="card p-5">
+          <div class="font-mono text-xs text-muted tracking-widest uppercase">Schools & universities</div>
+          <div class="mt-3 font-semibold">Alberto Fava</div>
+          <div class="text-sm text-muted">Vice President</div>
+          <a href="mailto:alberto.fava@growintech.it" class="mt-3 inline-block text-sm text-ink hover:text-cyan0 transition-colors break-all">alberto.fava@growintech.it</a>
+        </div>
+        <div class="card p-5">
+          <div class="font-mono text-xs text-muted tracking-widest uppercase">Corporate sponsorships</div>
+          <div class="mt-3 font-semibold">Chiara Vitaloni</div>
+          <div class="text-sm text-muted">President</div>
+          <a href="mailto:chiara.vitaloni@growintech.it" class="mt-3 inline-block text-sm text-ink hover:text-cyan0 transition-colors break-all">chiara.vitaloni@growintech.it</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="border-t border-line mt-8">
+  <div class="max-w-6xl mx-auto px-6 py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+    <div class="flex items-center gap-3">
+      <img src="./assets/logo.png" alt="" class="h-6 w-auto opacity-90" aria-hidden="true">
+      <span class="sr-only">Grow in Tech</span>
+      <span class="text-xs text-muted font-mono">© <span id="year">2025</span> Grow in Tech · Registered non-profit · Turin, Italy</span>
+    </div>
+    <div class="flex items-center gap-6 text-sm">
+      <a href="#program" class="nav-link">Program</a>
+      <a href="#values" class="nav-link">Values</a>
+      <a href="#involved" class="nav-link">Get involved</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
